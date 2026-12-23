@@ -1,0 +1,107 @@
+.page {
+  width: min(1160px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 42px 0 72px;
+  color: #193c31;
+}
+
+.pageHeader { margin-bottom: 30px; }
+.back { color: #386354; font-size: .9rem; font-weight: 650; text-decoration: none; }
+.back:hover, .outline a:hover { text-decoration: underline; }
+.pageHeader h1, .editorBody h2, .aside h2, .gate h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+}
+.pageHeader h1 { font-size: clamp(2.45rem, 5vw, 4.35rem); margin: 19px 0 0; }
+.workspace { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(240px, .95fr); gap: 24px; align-items: start; }
+.editor, .aside, .gate { border: 1px solid #d6dcd2; border-radius: 17px; background: #fffef9; }
+.editor { min-width: 0; overflow: hidden; }
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 8px; gap: 4px;
+  border-bottom: 1px solid #d6dcd2;
+  background: #f0f2e9;
+}
+.tools button {
+  color: #40594d; font: inherit; font-size: .94rem; font-weight: 650;
+  background: transparent; border: 1px solid transparent; border-radius: 10px;
+  padding: 10px 4px; cursor: pointer;
+}
+.tools button[aria-pressed="true"] { background: #fffef9; color: #193c31; border-color: #cbd3c6; }
+.tools button:hover { color: #142f25; background-color: #e4eada; }
+.editorBody { padding: clamp(21px, 3vw, 32px); }
+.editorBody h2, .gate h2 { font-size: clamp(1.75rem, 3vw, 2.3rem); margin: 0 0 22px; }
+.formGrid, .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 16px; }
+.formGrid { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fields { grid-column: 1 / -1; }
+.field, .fullField { display: grid; align-content: start; gap: 8px; min-width: 0; color: #334f42; font-size: .92rem; font-weight: 650; }
+.fullField, .checkbox, .notice { grid-column: 1 / -1; }
+.field small, .fullField small { color: #936220; }
+.field input, .field select, .fullField input, .fullField textarea, .fullField select {
+  box-sizing: border-box; min-width: 0; max-width: 100%; width: 100%; padding: 11px 12px;
+  border-radius: 8px; background: #fff; border: 1px solid #b9c7b9;
+  color: #1d3529; font: inherit; font-weight: 400; line-height: 1.45;
+}
+.fullField textarea { resize: vertical; }
+.field select, .fullField select { text-transform: capitalize; }
+.field input::placeholder, .fullField input::placeholder { color: #6d786e; }
+.checkbox { display: flex; align-items: center; gap: 10px; font-size: .93rem; color: #344a3d; }
+.checkbox input { width: 18px; height: 18px; margin: 0; accent-color: #28523d; }
+.actions { display: flex; justify-content: flex-end; margin-top: 25px; padding-top: 20px; border-top: 1px solid #dce0d6; }
+.primary {
+  display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px;
+  background: #224d39; color: #fffef8; text-decoration: none; padding: 12px 22px;
+  font: inherit; font-weight: 650; cursor: pointer;
+}
+.primary:hover { background: #173c2b; color: #fff; }
+.page :is(button, a, select, input, textarea):focus-visible { outline: 3px solid #ac761f; outline-offset: 3px; }
+.page button:disabled { opacity: .65; cursor: wait; }
+.notice, .success, .failure { padding: 12px 14px; border-radius: 8px; line-height: 1.5; font-size: .94rem; }
+.notice, .success { background: #edf3e8; color: #2b5139; }
+.failure { background: #fbebe5; color: #81391f; }
+.notice p { margin: 0 0 8px; }
+.notice button { background: none; border: 0; padding: 0; text-decoration: underline; color: inherit; font: inherit; font-weight: 650; cursor: pointer; }
+.aside { padding: 24px; background: #eff2e7; }
+.aside h2 { margin: 0; font-size: 1.6rem; }
+.stats { margin: 19px 0 0; }
+.stats div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid #cdd6c6; }
+.stats dt, .asideText, .outline p, .outline li small { color: #4a6150; }
+.stats dd { margin: 0; font-size: 1.4rem; }
+.outline { margin-top: 20px; padding-top: 12px; border-top: 1px solid #b6c5b1; overflow-wrap: anywhere; }
+.outline p { margin: 0 0 8px; font-size: .88rem; }
+.outline a { color: #234d36; font-size: 1.05rem; font-weight: 670; text-decoration: none; }
+.outline ol { padding: 0; list-style: none; margin: 15px 0 0; }
+.outline li { display: grid; gap: 3px; padding: 8px 0; font-size: .93rem; }
+.outline li small { font-size: .8rem; }
+.outline a + p { margin-top: 12px; }
+.gate { padding: clamp(24px, 4vw, 46px); max-width: 700px; }
+.gate p { line-height: 1.6; margin: 0 0 20px; }
+@media (max-width: 800px) {
+  .page { width: min(100% - 36px, 680px); padding-top: 28px; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 510px) {
+  .page { width: calc(100% - 24px); }
+  .formGrid, .fields { grid-template-columns: minmax(0, 1fr); }
+  .editorBody, .aside { padding: 19px 15px; }
+  .tools { padding: 5px; gap: 1px; }
+  .tools button { font-size: .83rem; padding: 11px 2px; }
+  .actions .primary { width: 100%; }
+}
+
+@keyframes studioFadeUp { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: none; } }
+@keyframes studioFade { from { opacity: 0; } to { opacity: 1; } }
+.pageHeader, .workspace, .gate { animation: studioFadeUp .5s var(--ease, cubic-bezier(.2,.75,.25,1)) both; }
+.editor, .aside { transition: box-shadow var(--motion, .22s) ease; }
+.editor:hover, .aside:hover { box-shadow: 0 14px 30px #193c3114; }
+.tools button, .primary, .outline a, .notice button { transition: transform var(--motion, .22s) ease, background-color var(--motion, .22s) ease, color var(--motion, .22s) ease, border-color var(--motion, .22s) ease; }
+.tools button:hover, .primary:hover { transform: translateY(-1px); }
+.tools button:active, .primary:active { transform: translateY(0) scale(.98); }
+.fields { animation: studioFade .3s ease both; }
+.notice, .success, .failure { animation: studioFade .3s ease both; }
+.outline li { animation: studioFade .3s ease both; }
+.field input, .field select, .fullField input, .fullField select, .fullField textarea { transition: border-color var(--motion, .22s) ease, box-shadow var(--motion, .22s) ease; }
+.field input:focus, .field select:focus, .fullField input:focus, .fullField select:focus, .fullField textarea:focus { border-color: #8fa88f; box-shadow: 0 0 0 3px #8fa88f30; }
