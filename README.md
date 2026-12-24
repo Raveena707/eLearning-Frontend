@@ -6,7 +6,7 @@ enrollment, progress and instructor actions. It uses CSS for its visual design.
 ## Start locally
 
 Start Eureka, the gateway, auth, course, and order. Configure the services'
-development databases using the [backend setup guide](../eLearningMicroServicesProject/aidlc-docs/operations/development.md).
+development databases using the [backend setup guide](https://github.com/Raveena707/eLearning-Microservices-Backend/blob/main/aidlc-docs/operations/development.md).
 The gateway defaults to port 8080. Then run from the iamandroid_lms_frontend project:
 
 ```powershell
