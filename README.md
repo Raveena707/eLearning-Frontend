@@ -3,6 +3,14 @@
 This Next.js application uses the Spring Cloud Gateway for catalog, account,
 enrollment, progress and instructor actions. It uses CSS for its visual design.
 
+## Screenshots
+
+### Home
+![Fieldwork home page](docs/screenshots/home.png)
+
+### Create account
+![Create account window](docs/screenshots/create-account.png)
+
 ## Start locally
 
 Start Eureka, the gateway, auth, course, and order. Configure the services'
